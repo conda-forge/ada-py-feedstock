@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: ada-py
-  version: "0.202.4"
+  version: "0.203.0"
   python_min: "3.11"
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   url: https://github.com/Krande/adapy/archive/v${{ version }}.tar.gz
-  sha256: a99dd315508013c179016a22b648eaa8a80076530b3a7aa92fa04b2f9a01c112
+  sha256: bc6f0adfc652e3ebc802994b957e8abed4232aa32b9d4f9f65a9dcc220b24115
 
 build:
   number: 0
@@ -102,6 +102,9 @@ outputs:
         - send2trash
         - meshio
         - websockets
+        # The HTTP client behind the CLI's remote commands (`ada files ...`, `ada build upload`)
+        # and the REST client modules. Without it those subcommands fail with ModuleNotFoundError.
+        - httpx
         - plotly
         - python-kaleido
         - pydantic
