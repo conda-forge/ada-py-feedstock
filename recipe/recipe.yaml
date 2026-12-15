@@ -91,10 +91,8 @@ outputs:
         - ada-cpp
         - python-gmsh
         - pyquaternion
-        # ada.api.animations / scene_converter build on trimesh's private glTF
-        # internals (_data_append, the buffer_postprocessor bufferView
-        # insertion-order contract), which the 5.0 major bump breaks. Upstream
-        # locks/tests against 4.12.2; cap below 5 until adapy migrates.
+        # trimesh 5 or newer: ada.api.animations / scene_converter use the glTF
+        # internals as they are from the 5.0 major release on.
         - trimesh >=5
         # No direct occt entry: it arrived with pythonocc-core and adapy links nothing
         # against it itself. ada-cpp carries the version it was built for, which is the
