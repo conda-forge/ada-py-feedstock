@@ -91,8 +91,7 @@ outputs:
         - ada-cpp
         - python-gmsh
         - pyquaternion
-        # trimesh 5 or newer: ada.api.animations / scene_converter use the glTF
-        # internals as they are from the 5.0 major release on.
+        # adapy develops and tests against trimesh 5 (its pixi.toml pins >=5,<6).
         - trimesh >=5
         # No direct occt entry: it arrived with pythonocc-core and adapy links nothing
         # against it itself. ada-cpp carries the version it was built for, which is the
