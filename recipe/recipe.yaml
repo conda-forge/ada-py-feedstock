@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: ada-py
-  version: "0.212.1"
+  version: "0.215.0"
   python_min: "3.11"
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   url: https://github.com/Krande/adapy/archive/v${{ version }}.tar.gz
-  sha256: 149c198591a7e410b8d1c0ab97be73642bb681a99830923d20060dace505256a
+  sha256: cfd6fc9f15a33a34a86d12113a0858288ac6d818406a43da719c215ce9e9ebc5
 
 build:
   number: 0
@@ -118,7 +118,9 @@ outputs:
           imports:
             - ada
           pip_check: false
-          python_version: ${{ python_min }}.*
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
       - files:
           source:
             - tests
